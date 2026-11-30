@@ -1,0 +1,9 @@
+{
+  "name": "salimov-buyer",
+  "private": true,
+  "version": "1.0.0",
+  "description": "Salimov Buyer: заявки покупателей, ответы владельца, админка, уведомления в Telegram",
+  "main": "server.js",
+  "engines": { "node": ">=22.13" },
+  "scripts": { "start": "node --disable-warning=ExperimentalWarning server.js" }
+}
