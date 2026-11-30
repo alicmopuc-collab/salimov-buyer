@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="description" content="Salimov Buyer: найдём любую вещь под ваш запрос. Авто и запчасти, одежда, обувь, часы, сумки, парфюмерия, мебель, текстиль и товары для дома.">
-<meta name="theme-color" content="#FAF9F6">
+<meta name="theme-color" content="#F2ECE1">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%2317150F'/%3E%3Ctext x='16' y='22' font-family='Arial' font-weight='700' font-size='17' fill='white' text-anchor='middle'%3ES%3C/text%3E%3C/svg%3E">
 <style>[hidden]{display:none!important}body{margin:0}img{max-width:100%}:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}</style>
 <title>Salimov Buyer</title>
@@ -15,11 +15,12 @@
 /* Layout: malachite-black salon. Sticky header, editorial hero with a grade "hallmark plate",
    catalog grid, request feed, admin console. Single committed dark look (luxury vitrine). */
 :root{
-  /* Light, airy gallery: warm paper white, ink-black type, one restrained brass accent */
-  --ink:#FAF9F6; --ink-2:#FFFFFF; --ink-3:#F4F2EC; --ink-4:#E8E4DA;
-  --line:rgba(24,22,18,.08); --line-2:rgba(24,22,18,.14);
-  --gold:#A8874A; --gold-hi:#8A6C33; --gold-lo:#D8C69F;
-  --ivory:#17150F; --mute:#6B665C; --mute-2:#9C968A;
+  /* Warm champagne gallery: sand ground, cream cards, espresso type, one brass accent */
+  --ink:#F2ECE1; --ink-2:#FBF8F2; --ink-3:#EDE5D6; --ink-4:#E1D6C3;
+  --line:rgba(60,42,20,.10); --line-2:rgba(60,42,20,.18);
+  --gold:#A07D3E; --gold-hi:#7E6129; --gold-lo:#D4BE91;
+  --ivory:#1F1A13; --mute:#6E6455; --mute-2:#9A8F7E;
+  --bar:rgba(251,248,242,.92);
   --ok:#2F8A5B; --warn:#B07A12; --bad:#B4414F; --info:#3C6E9E;
   --f-display:"Manrope", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
   --f-body:"Manrope", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
@@ -47,7 +48,7 @@ h1,h2,h3{font-family:var(--f-display);font-weight:700;line-height:1.12;margin:0;
 /* announcement + header */
 .announce{background:linear-gradient(90deg,var(--gold-lo),var(--gold),var(--gold-lo));color:#1a140a;font-size:12.5px;font-weight:600;text-align:center;padding-block:7px}
 .announce .wrap{display:flex;justify-content:center}
-header.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:50;background:rgba(250,249,246,.88);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+header.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:50;background:rgba(242,236,225,.86);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
 header.top .wrap{display:flex;align-items:center;gap:20px;height:64px}
 .brand{display:flex;align-items:center;gap:11px;color:var(--ivory);flex-shrink:0}
 .brand .seal{width:36px;height:36px;border-radius:10px;background:var(--ivory);display:grid;place-items:center;font-family:var(--f-mark);font-size:15px;font-weight:600;color:var(--ink-2)}
@@ -72,7 +73,7 @@ nav.main a.on{color:var(--ivory);background:var(--ink-3)}
 .btn[disabled]{opacity:.5;pointer-events:none}
 
 /* hero */
-.hero{position:relative}
+.hero{position:relative;background:radial-gradient(ellipse 70% 90% at 88% 0%,rgba(212,190,145,.55),transparent 60%),linear-gradient(180deg,#EADFCB,var(--ink) 92%);border-bottom:1px solid var(--line)}
 .hero .wrap{position:relative;padding-block:84px 40px}
 .hero h1{font-size:clamp(36px,5.6vw,68px);font-weight:700;letter-spacing:-.035em;max-width:13em}
 .hero h1 em{font-style:normal;color:var(--gold)}
@@ -137,7 +138,7 @@ section.block{padding-block:64px}
 .req .ph img{width:100%;height:100%;object-fit:cover;display:block}
 .req .ph svg{width:44px;height:44px}
 .req .ph .pill{position:absolute;top:10px;left:10px}
-.req .ph .cnt{position:absolute;bottom:10px;right:10px;background:rgba(255,255,255,.92);border:1px solid var(--line-2);border-radius:999px;font-size:11.5px;padding:3px 9px;color:var(--ivory)}
+.req .ph .cnt{position:absolute;bottom:10px;right:10px;background:var(--ink-2);border:1px solid var(--line-2);border-radius:999px;font-size:11.5px;padding:3px 9px;color:var(--ivory)}
 .req .bd{padding:16px 16px 18px;display:flex;flex-direction:column;gap:8px;min-width:0}
 .req .path{font-size:11.5px;color:var(--gold);letter-spacing:.04em}
 .req h4{margin:0;font-size:16.5px;font-weight:700;line-height:1.3;overflow-wrap:anywhere}
@@ -256,7 +257,7 @@ table.tbl{width:100%;border-collapse:collapse;font-size:13.5px;min-width:760px}
 .sub-ed input:focus{outline:none}
 .sub-ed button{border:0;background:var(--ink-4);color:var(--mute);width:22px;height:22px;border-radius:50%;font-size:13px;line-height:1}
 .sub-ed button:hover{color:var(--bad)}
-.savebar{position:sticky;bottom:calc(16px + env(safe-area-inset-bottom,0px));display:flex;gap:10px;justify-content:flex-end;align-items:center;padding:12px 16px;border:1px solid var(--line-2);border-radius:14px;background:rgba(255,255,255,.96);backdrop-filter:blur(10px);margin-top:18px}
+.savebar{position:sticky;bottom:calc(16px + env(safe-area-inset-bottom,0px));display:flex;gap:10px;justify-content:flex-end;align-items:center;padding:12px 16px;border:1px solid var(--line-2);border-radius:14px;background:var(--bar);backdrop-filter:blur(10px);margin-top:18px}
 
 .banner{border:1px solid rgba(176,122,18,.25);background:rgba(176,122,18,.06);color:#7A5A12;border-radius:12px;padding:12px 16px;font-size:13.5px;margin-bottom:18px}
 .toast{position:fixed;left:50%;bottom:calc(90px + env(safe-area-inset-bottom,0px));transform:translateX(-50%) translateY(20px);opacity:0;z-index:90;background:var(--ivory);color:#fff;padding:12px 20px;border-radius:999px;font-weight:600;font-size:14px;transition:opacity .25s,transform .25s;pointer-events:none;max-width:calc(100% - 32px);text-align:center}
@@ -266,7 +267,7 @@ body.admin-mode #announce,body.admin-mode header.top,body.admin-mode footer.foot
 .adm-top{position:sticky;top:env(safe-area-inset-top,0px);z-index:50;background:var(--ink-2);border-bottom:1px solid var(--line)}
 .adm-top .wrap{display:flex;align-items:center;gap:14px;height:64px}
 .adm-top .lock{font-size:11px;font-weight:700;letter-spacing:.1em;color:var(--gold);border:1px solid var(--line-2);border-radius:999px;padding:5px 10px;text-transform:uppercase}
-footer.foot{border-top:1px solid var(--line);padding-block:36px 110px;color:var(--mute);font-size:13.5px}
+footer.foot{border-top:1px solid var(--line);padding-block:36px 130px;color:var(--mute);font-size:13.5px}
 footer.foot .wrap{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:30px}
 footer.foot h5{margin:0 0 10px;font-family:var(--f-mark);font-size:10.5px;letter-spacing:.2em;text-transform:uppercase;color:var(--gold);font-weight:500}
 footer.foot p{margin:4px 0}
@@ -291,12 +292,13 @@ footer.foot p{margin:4px 0}
   .who .btn.gold{display:none}
   header.top .wrap{height:60px}
   .brand{margin-right:auto}
-  .tabbar{display:grid;grid-template-columns:repeat(var(--tabs,4),1fr);position:fixed;left:0;right:0;bottom:0;z-index:55;background:rgba(255,255,255,.96);backdrop-filter:blur(14px);border-top:1px solid var(--line);padding:6px var(--gut-r) calc(6px + env(safe-area-inset-bottom,0px)) var(--gut-l)}
-  .tabbar a{display:flex;flex-direction:column;align-items:center;gap:3px;font-size:10.5px;font-weight:600;color:var(--mute);padding:6px 0}
-  .tabbar a svg{width:21px;height:21px}
+  .tabbar{display:grid;grid-template-columns:repeat(5,1fr);align-items:end;position:fixed;z-index:55;left:max(10px,env(safe-area-inset-left,0px));right:max(10px,env(safe-area-inset-right,0px));bottom:calc(10px + env(safe-area-inset-bottom,0px));height:64px;padding:0 6px 9px;background:var(--bar);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border:1px solid var(--line-2);border-radius:24px;box-shadow:0 14px 34px -14px rgba(60,42,20,.35)}
+  .tabbar a{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:4px;height:100%;font-size:10.5px;font-weight:600;color:var(--mute);line-height:1;background:none;border:0;padding:0;font-family:inherit}
+  .tabbar a svg{width:22px;height:22px}
   .tabbar a.on{color:var(--ivory)}
-  .tabbar a.plus{color:var(--ink-2)}
-  .tabbar a.plus span.c{width:42px;height:42px;margin-top:-16px;border-radius:50%;background:var(--ivory);display:grid;place-items:center;box-shadow:0 6px 16px -6px rgba(0,0,0,.4)}
+  .tabbar a.on::after{content:"";position:absolute;bottom:-6px;width:4px;height:4px;border-radius:50%;background:var(--gold)}
+  .tabbar a.plus span.c{position:absolute;left:50%;top:-22px;transform:translateX(-50%);width:54px;height:54px;border-radius:50%;background:linear-gradient(160deg,#3A3024,var(--ivory));color:#F6EBD3;display:grid;place-items:center;box-shadow:0 0 0 5px var(--ink-2),0 0 0 6px var(--gold-lo),0 10px 22px -8px rgba(60,42,20,.6)}
+  .tabbar a.plus span.c svg{width:24px;height:24px}
   .tabbar a.plus em{font-style:normal;color:var(--ivory)}
   .cats,.reqs{grid-template-columns:1fr}
   .cat.wide{grid-column:auto}
@@ -359,6 +361,7 @@ const ICONS = {
   user:'<circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/>',
   plus:'<path d="M12 5v14M5 12h14"/>',
   shield:'<path d="M12 3 4.5 6v6c0 4.5 3.2 7.7 7.5 9 4.3-1.3 7.5-4.5 7.5-9V6z"/>',
+  chat:'<path d="M4 5.5h16v10.5H10l-4.5 3.5V16H4z"/><path d="M8 9.5h8M8 12.5h5"/>',
   photo:'<path d="M3 6h18v13H3zM3 15l5-5 5 5 3-3 5 5"/><circle cx="16" cy="9.5" r="1.5"/>'
 };
 const ICON_KEYS = ['car','shirt','shoe','watch','bag','clutch','perfume','fabric','sofa','kids','home','used','gem'];
@@ -548,10 +551,11 @@ function renderChrome(){
   const links = [['home','Главная'],['catalog','Каталог'],['my','Мои заявки']];
   $('#nav').innerHTML = links.map(([k,n])=>`<a href="#${k}" class="${(r===k||(k==='catalog'&&r.startsWith('cat-')))?'on':''}">${n}</a>`).join('');
   $('#who').innerHTML = (S.isAdmin?`<a class="btn sm" href="#admin" title="Видно только вам">${svg('shield','style="width:16px;height:16px"')}Админка</a>`:'') + `<a class="btn gold sm" href="#new">Оставить заявку</a>`;
-  const tabs = [['home','Главная','gem'],['catalog','Каталог','grid'],['new','Заявка','plus'],['my','Мои заявки','user']];
-  const tb=$('#tabbar'); tb.style.setProperty('--tabs', tabs.length);
+  const tabs = [['home','Главная','gem'],['catalog','Каталог','grid'],['new','Заявка','plus'],['my','Мои','list'],['contacts','Связь','chat']];
+  const tb=$('#tabbar');
   tb.innerHTML = tabs.map(([k,n,ic])=> k==='new'
-    ? `<a href="#new" class="plus"><span class="c">${svg('plus')}</span><em>${n}</em></a>`
+    ? `<a href="#new" class="plus ${r==='new'?'on':''}" aria-label="Оставить заявку"><span class="c">${svg('plus')}</span><em>${n}</em></a>`
+    : k==='contacts' ? `<a href="#" data-act="contacts" role="button">${svg(ic)}${n}</a>`
     : `<a href="#${k}" class="${(r===k||(k==='catalog'&&r.startsWith('cat-')))?'on':''}">${svg(ic)}${n}</a>`).join('');
   $('#foot').innerHTML = `
     <div><div class="brand" style="margin-bottom:14px"><span class="seal">S</span><span><b>${esc(s.brand)}</b><small>${esc(s.domain)}</small></span></div>
@@ -790,6 +794,16 @@ function showSent(r){
       <button class="btn" data-act="close">Закрыть</button>
     </div>`, 'sm');
   });
+}
+
+function showContacts(){
+  const s=S.site, u=String(s.telegram||'').replace(/^@/,'');
+  const row=(k,v)=>v?`<div class="sub" style="cursor:default"><span style="color:var(--mute);font-size:13px;font-weight:500">${k}</span><b class="copy" style="font-weight:700">${esc(v)}</b></div>`:'';
+  showModal((re)=>{ if(re) return; $('#modalRoot').innerHTML = modalShell(`<div class="m-pad stack">
+    <div><div class="eyebrow">Связь</div><h2 style="font-size:28px;margin-top:6px">Напишите нам</h2></div>
+    <div class="stack" style="gap:8px">${row('Telegram',s.telegram)}${row('WeChat ID',s.wechat)}${row('Россия',s.phone)}${row('Китай',s.phoneCn)}${row('Почта',s.email)}</div>
+    ${/^[A-Za-z0-9_]{4,32}$/.test(u)?`<a class="btn gold" href="https://t.me/${esc(u)}" target="_blank" rel="noopener">Написать в Telegram</a>`:''}
+  </div>`,'sm'); });
 }
 
 /* ---------- request modal ---------- */
@@ -1055,7 +1069,7 @@ document.addEventListener('toggle', e=>{ const d=e.target; if(d.classList && d.c
 
 const pendingDel={};
 document.addEventListener('click', async e=>{
-  const b=e.target.closest('button, a[data-open]');
+  const b=e.target.closest('button, a[data-open], a[data-act]');
   if(e.target.id==='modalBg'){ closeModal(); return; }
   if(!b) return;
   const d=b.dataset;
@@ -1063,6 +1077,7 @@ document.addEventListener('click', async e=>{
   if(d.act==='close'){ closeModal(); return; }
   if(d.act==='logout'){ await api('/api/admin/logout','POST').catch(()=>{}); await refresh(); go('home'); return; }
   if(d.act==='tgtest'){ try{ await api('/api/admin/telegram-test','POST'); toast('Сообщение отправлено в Telegram'); }catch(ex){ toast(ex.message); } return; }
+  if(d.act==='contacts'){ e.preventDefault(); showContacts(); return; }
   if(d.act==='new'){ S.newDraft={cat:d.cat||'', sub:d.sub||'', grade:'', photos:[]}; go('new'); return; }
   if(d.act==='setstatus'){ try{ await patch('requests', d.id, {status:d.st}); toast('Заявка закрыта'); }catch(ex){ toast('Не удалось изменить заявку'); } return; }
   if(d.act==='choose'){ try{ await patch('requests', d.id, {status:'done', chosenOffer:d.offer}); toast('Предложение принято. Мы свяжемся с вами.'); }catch(ex){ toast('Не удалось сохранить выбор'); } return; }
