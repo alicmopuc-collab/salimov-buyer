@@ -2,9 +2,22 @@
 
 Сайт байер-сервиса: покупатель выбирает раздел, оставляет заявку с фото и размером, владелец отвечает ценой и сроком из админки, покупатель принимает предложение. Каждая новая заявка сразу приходит в Telegram вместе с фото.
 
-- `server.js`: весь сервер, без внешних зависимостей (Node.js 22.13+, встроенный SQLite).
+- `lib/core.js`: логика API (заявки, ответы, админка, Telegram).
+- `server.js`: сервер для своего VPS (Node.js 22.13+, встроенный SQLite, без зависимостей).
+- `api/main.js` + `vercel.json`: тот же сайт на Vercel, данные в Upstash Redis.
 - `public/index.html`: сайт и админка (`/#admin`, вход по паролю).
 - Данные: `DATA_DIR` (база `salimov.db` и папка `uploads/` с фото).
+
+## Запуск на Vercel (бесплатно)
+
+1. Войдите на [vercel.com](https://vercel.com) через GitHub, нажмите **Add New → Project**, выберите репозиторий `salimov-buyer`, нажмите **Deploy** (настройки не меняйте).
+2. В проекте откройте **Storage → Create Database → Upstash (Redis)**, бесплатный план, регион Frankfurt, подключите к проекту. Переменные `KV_REST_API_URL` и `KV_REST_API_TOKEN` добавятся сами.
+3. **Settings → Environment Variables**: добавьте `ADMIN_PASSWORD` (пароль админки), `TELEGRAM_BOT_TOKEN`, `TELEGRAM_CHAT_ID`, `SITE_URL` (например `https://salimovbuyer.com`).
+4. **Deployments → … → Redeploy**, чтобы переменные применились.
+5. Домен: **Settings → Domains → Add** `salimovbuyer.com` и сделайте у регистратора записи, которые покажет Vercel.
+6. Откройте `/#admin`, войдите и нажмите «Проверить Telegram».
+
+Фото хранятся в Redis (бесплатно 256 МБ, это примерно 1000–2000 фото). Удаляйте старые заявки из админки, чтобы место освобождалось.
 
 ## Запуск на своём сервере
 
