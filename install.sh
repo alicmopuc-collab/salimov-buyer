@@ -27,6 +27,10 @@ TELEGRAM_CHAT_ID=$TG_CHAT
 EOV
   umask 022
 fi
+if [ -n "${NEW_DOMAIN:-}" ]; then
+  echo "==> Новый домен: $NEW_DOMAIN"
+  sed -i "s|^DOMAIN=.*|DOMAIN=$NEW_DOMAIN|; s|^SITE_URL=.*|SITE_URL=https://$NEW_DOMAIN|" "$ENVF"
+fi
 DOMAIN=$(grep '^DOMAIN=' "$ENVF" | cut -d= -f2-)
 
 echo "==> Пакеты"
