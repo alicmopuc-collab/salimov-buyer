@@ -30,6 +30,7 @@ DOMAIN=$(grep '^DOMAIN=' "$ENVF" | cut -d= -f2-)
 
 echo "==> Пакеты"
 export DEBIAN_FRONTEND=noninteractive
+command -v caddy >/dev/null || rm -f /etc/apt/sources.list.d/caddy-stable.list
 apt-get update -y
 apt-get install -y curl git ca-certificates gnupg debian-keyring debian-archive-keyring apt-transport-https
 
