@@ -87,7 +87,10 @@ a = s.index('  if(!S.isAdmin) return `<section class="block">'); b = s.index('\n
 s = s[:a] + '''  if(!S.isAdmin) return `<section class="block"><div class="wrap" style="max-width:440px"><form class="card stack" id="loginForm">
     <div><div class="eyebrow">Только владелец</div><h2 style="font-size:28px;margin-top:6px">Вход в админку</h2></div>
     <label class="f">Пароль<span style="position:relative;display:block"><input class="input" type="password" id="lPass" autocomplete="current-password" autocapitalize="off" autocorrect="off" spellcheck="false" required style="padding-right:96px"><button type="button" class="btn sm" id="lEye" style="position:absolute;right:6px;top:50%;transform:translateY(-50%)" onclick="const i=document.getElementById('lPass');i.type=i.type==='password'?'text':'password';this.textContent=i.type==='password'?'Показать':'Скрыть';i.focus()">Показать</button></span></label>
-    <div style="display:flex;gap:12px;align-items:center"><button class="btn gold" type="submit">Войти</button><span class="muted" id="lErr" style="font-size:13px"></span></div>
+    <button type="button" class="btn gold" style="width:100%;justify-content:center" onclick="const b=this,e=document.getElementById('lErr');b.disabled=true;fetch('/api/admin/tg-link',{method:'POST'}).then(r=>r.json().then(j=>{e.textContent=r.ok?'Ссылка для входа отправлена вам в Telegram. Откройте её.':(j.error||'Ошибка');})).catch(()=>{e.textContent='Нет связи';}).finally(()=>{b.disabled=false;})">Войти через Telegram</button>
+    <div class="muted" style="font-size:13px;text-align:center">или по паролю</div>
+    <div style="display:flex;gap:12px;align-items:center"><button class="btn" type="submit">Войти</button></div>
+    <div class="muted" id="lErr" style="font-size:14px"></div>
     <a class="muted" href="#home" style="font-size:13px">← Вернуться на сайт</a></form></div></section>`;''' + s[b:]
 R("""    <span class="lock" style="margin-left:auto">Только владелец</span><a class="btn sm" href="#home">Открыть сайт</a></div></div>""",
   """    <span class="lock" style="margin-left:auto">Только владелец</span><a class="btn sm" href="#home">Открыть сайт</a><button class="btn sm" data-act="logout">Выйти</button></div></div>""")

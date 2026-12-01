@@ -90,7 +90,38 @@ $DOMAIN, www.$DOMAIN {
 }
 EOC
 
+cat > /usr/local/bin/salimov-update <<'EOU'
+#!/bin/bash
+# Обновляет сайт из GitHub, если там есть новая версия.
+set -e
+cd /opt/salimov/app
+git fetch -q origin main
+[ "$(git rev-parse HEAD)" = "$(git rev-parse origin/main)" ] && { [ -t 1 ] && echo "Уже последняя версия"; exit 0; }
+git reset -q --hard origin/main
+chmod -R a+rX /opt/salimov/app
+systemctl restart salimov
+echo "Сайт обновлён: $(git log -1 --format=%s)"
+EOU
+chmod 755 /usr/local/bin/salimov-update
+cat > /etc/systemd/system/salimov-update.service <<'EOU'
+[Unit]
+Description=Salimov Buyer auto-update
+[Service]
+Type=oneshot
+ExecStart=/usr/local/bin/salimov-update
+EOU
+cat > /etc/systemd/system/salimov-update.timer <<'EOU'
+[Unit]
+Description=Salimov Buyer auto-update every 10 minutes
+[Timer]
+OnBootSec=2min
+OnUnitActiveSec=10min
+[Install]
+WantedBy=timers.target
+EOU
+
 systemctl daemon-reload
+systemctl enable --now salimov-update.timer
 systemctl enable --now salimov
 systemctl restart salimov
 systemctl reload caddy || systemctl restart caddy
