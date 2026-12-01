@@ -495,7 +495,7 @@ async function patch(col,id,data){ await ready;
   await refresh(); }
 async function remove(col,id){ await ready;
   await api('/api/admin/'+col+'/'+id,'DELETE'); await refresh(); }
-async function init(){ S.uid='me'; render(); await refresh(); setInterval(()=>{ if(!document.hidden && !openModalFn && !S.catDirty && S.route!=='new' && !(S.route==='admin'&&(S.adminTab==='site'||S.adminTab==='catalog'))) refresh(); }, 30000); }
+async function init(){ S.uid='me'; render(); await refresh(); setInterval(()=>{ const ae=document.activeElement; if(ae && /^(INPUT|TEXTAREA|SELECT)$/.test(ae.tagName)) return; if(S.route==='admin' && !S.isAdmin) return; if(!document.hidden && !openModalFn && !S.catDirty && S.route!=='new' && !(S.route==='admin'&&(S.adminTab==='site'||S.adminTab==='catalog'))) refresh(); }, 30000); }
 
 /* =========================================================
    HELPERS
@@ -929,7 +929,7 @@ let CAT_EDIT=null, SITE_EDIT=null;
 function viewAdmin(){
   if(!S.isAdmin) return `<section class="block"><div class="wrap" style="max-width:440px"><form class="card stack" id="loginForm">
     <div><div class="eyebrow">Только владелец</div><h2 style="font-size:28px;margin-top:6px">Вход в админку</h2></div>
-    <label class="f">Пароль<input class="input" type="password" id="lPass" autocomplete="current-password" required></label>
+    <label class="f">Пароль<span style="position:relative;display:block"><input class="input" type="password" id="lPass" autocomplete="current-password" autocapitalize="off" autocorrect="off" spellcheck="false" required style="padding-right:96px"><button type="button" class="btn sm" id="lEye" style="position:absolute;right:6px;top:50%;transform:translateY(-50%)" onclick="const i=document.getElementById('lPass');i.type=i.type==='password'?'text':'password';this.textContent=i.type==='password'?'Показать':'Скрыть';i.focus()">Показать</button></span></label>
     <div style="display:flex;gap:12px;align-items:center"><button class="btn gold" type="submit">Войти</button><span class="muted" id="lErr" style="font-size:13px"></span></div>
     <a class="muted" href="#home" style="font-size:13px">← Вернуться на сайт</a></form></div></section>`;
   const t=S.adminTab;
