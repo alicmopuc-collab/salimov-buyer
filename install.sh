@@ -25,6 +25,7 @@ ADMIN_PASSWORD=$ADMIN_PASSWORD
 TELEGRAM_BOT_TOKEN=$TG_TOKEN
 TELEGRAM_CHAT_ID=$TG_CHAT
 EOV
+  umask 022
 fi
 DOMAIN=$(grep '^DOMAIN=' "$ENVF" | cut -d= -f2-)
 
@@ -57,7 +58,8 @@ mkdir -p /etc/caddy
 echo "==> Код сайта"
 id salimov >/dev/null 2>&1 || useradd -r -m -d /opt/salimov -s /usr/sbin/nologin salimov
 if [ -d "$APP/.git" ]; then git -C "$APP" pull --ff-only; else git clone --depth 1 "$REPO" "$APP"; fi
-mkdir -p "$DATA" && chown -R salimov:salimov "$DATA"
+chmod 755 /opt/salimov && chmod -R a+rX "$APP"
+mkdir -p "$DATA" && chown -R salimov:salimov "$DATA" && chmod 750 "$DATA"
 
 cat > /etc/systemd/system/salimov.service <<EOS
 [Unit]
