@@ -31,7 +31,7 @@
   color-scheme:light;
 }
 *{box-sizing:border-box}
-html{scroll-behavior:smooth}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%;text-size-adjust:100%}
 body{background:var(--ink);color:var(--ivory);font-family:var(--f-body);font-size:15px;line-height:1.55;-webkit-font-smoothing:antialiased;min-height:100vh}
 body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:60;background:var(--ink)}
 a{color:var(--ivory);text-decoration:none}
@@ -173,9 +173,12 @@ section.block{padding-block:64px}
 
 /* filters / toolbar */
 .toolbar{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:20px}
-.input,select.input,textarea.input{background:var(--ink-2);border:1px solid var(--line-2);border-radius:10px;padding:11px 14px;color:var(--ivory);width:100%;min-width:0;transition:border-color .2s}
+.input,select.input,textarea.input{font-size:15px;background:var(--ink-2);border:1px solid var(--line-2);border-radius:10px;padding:11px 14px;color:var(--ivory);width:100%;min-width:0;transition:border-color .2s}
 .input:focus{outline:none;border-color:var(--ivory)}
 textarea.input{min-height:110px;resize:vertical}
+@media (hover:none),(max-width:760px){input,select,textarea,.input{font-size:16px!important}}
+html,body{overflow-x:clip}
+h1,h2,h3,p,.f,td{overflow-wrap:anywhere}
 .toolbar .input{width:auto;flex:1 1 180px}
 .toolbar select.input{flex:0 1 200px}
 label.f{display:flex;flex-direction:column;gap:7px;font-size:12.5px;font-weight:600;color:var(--mute);min-width:0}
@@ -192,8 +195,10 @@ label.f small{font-weight:400;color:var(--mute-2)}
 .opt{padding:8px 14px;border-radius:999px;border:1px solid var(--line-2);background:transparent;color:var(--ivory);font-size:13px;font-weight:600}
 .opt:hover{border-color:var(--ivory)}
 .opt.on{background:var(--ivory);color:var(--ink-2);border-color:var(--ivory)}
-.drop{border:1px dashed var(--line-2);border-radius:12px;padding:22px;text-align:center;color:var(--mute);cursor:pointer;transition:border-color .2s,background .2s}
+.drop{display:block;width:100%;border:1px dashed var(--line-2);border-radius:12px;padding:22px;text-align:center;color:var(--mute);cursor:pointer;transition:border-color .2s,background .2s}
 .drop:hover,.drop.over{border-color:var(--ivory);background:var(--ink-3)}
+.drop .t-touch{display:none}
+@media (hover:none){.drop .t-mouse{display:none}.drop .t-touch{display:inline}}
 .thumbs{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
 .thumbs div{position:relative;width:84px;height:84px;border-radius:10px;overflow:hidden;border:1px solid var(--line-2)}
 .thumbs img{width:100%;height:100%;object-fit:cover}
@@ -410,7 +415,7 @@ const DEFAULT_CATS = [
 ].map(c=>({...c, hidden:false, subs:c.subs.map((n,i)=>({id:c.id+'-'+i, name:n}))}));
 
 const DEFAULT_SITE = {
-  brand:'SALIMOV BUYER', domain:'salimovbuyer.com',
+  brand:'SALIMOV BUYER', domain:'salimovchina.com',
   announce:'',
   heroTitle:'Найдём любую вещь *под ваш запрос*',
   heroLead:'Оставьте заявку с фото и размером. Мы найдём вещь и пришлём вам цену.',
@@ -691,7 +696,7 @@ function viewNew(){
         </div>
         <label class="f">Подробности<small>Материал, комплектация, сроки, ссылки на похожие модели</small><textarea class="input" id="nDesc" maxlength="2000">${esc(d.desc||'')}</textarea></label>
         <div><div class="f" style="margin-bottom:8px;font-size:12.5px;font-weight:600;color:var(--mute)">Фото-пример <small style="font-weight:400;color:var(--mute-2)">до 4 штук</small></div>
-          <label class="drop" id="nDrop">${svg('photo','style="width:30px;height:30px;color:var(--gold)"')}<div style="margin-top:6px">Перетащите фото сюда или <b style="color:var(--gold-hi)">выберите файл</b></div>
+          <label class="drop" id="nDrop">${svg('photo','style="width:30px;height:30px;color:var(--gold)"')}<div style="margin-top:6px"><span class="t-mouse">Перетащите фото сюда или <b style="color:var(--gold-hi)">выберите файл</b></span><span class="t-touch"><b style="color:var(--gold-hi)">Нажмите, чтобы добавить фото</b></span></div>
           <input type="file" id="nFile" accept="image/*" multiple hidden></label>
           <div class="thumbs" id="nThumbs"></div></div>
       </div>
