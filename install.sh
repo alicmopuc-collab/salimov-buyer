@@ -41,10 +41,17 @@ fi
 
 if ! command -v caddy >/dev/null; then
   echo "==> Caddy (HTTPS-сертификат выпускается автоматически)"
-  curl -1sLf 'https://dl.cloudsmith.io/public/caddy/stable/gpg.key' | gpg --dearmor --yes -o /usr/share/keyrings/caddy-stable-archive-keyring.gpg
-  curl -1sLf 'https://dl.cloudsmith.io/public/caddy/stable/debian.deb.txt' > /etc/apt/sources.list.d/caddy-stable.list
-  apt-get update -y && apt-get install -y caddy
+  rm -f /etc/apt/sources.list.d/caddy-stable.list
+  apt-get update -y || true
+  if ! apt-get install -y caddy; then
+    # Ubuntu repo without caddy: try the official repo
+    curl -1sLf 'https://dl.cloudsmith.io/public/caddy/stable/gpg.key' | gpg --dearmor --yes -o /usr/share/keyrings/caddy-stable-archive-keyring.gpg || true
+    curl -1sLf 'https://dl.cloudsmith.io/public/caddy/stable/debian.deb.txt' > /etc/apt/sources.list.d/caddy-stable.list || rm -f /etc/apt/sources.list.d/caddy-stable.list
+    { apt-get update -y && apt-get install -y caddy; } || rm -f /etc/apt/sources.list.d/caddy-stable.list
+  fi
 fi
+command -v caddy >/dev/null || { echo "Не удалось установить Caddy. Пришлите скриншот этого экрана."; exit 1; }
+mkdir -p /etc/caddy
 
 echo "==> Код сайта"
 id salimov >/dev/null 2>&1 || useradd -r -m -d /opt/salimov -s /usr/sbin/nologin salimov
