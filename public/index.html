@@ -116,6 +116,40 @@ section.block{padding-block:64px}
 .cat .meta{display:flex;justify-content:space-between;align-items:center;font-size:12px;color:var(--mute-2)}
 .cat .meta b{color:var(--gold);font-weight:600}
 .cat.wide{grid-column:span 2}
+.depts{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.dept{position:relative;display:flex;flex-direction:column;gap:12px;min-height:300px;padding:30px;border-radius:22px;overflow:hidden;border:1px solid var(--line);transition:transform .25s,box-shadow .25s}
+.dept:hover{transform:translateY(-2px);box-shadow:0 22px 44px -26px rgba(60,42,20,.55)}
+.dept .dk{display:flex;align-items:center;gap:10px}
+.dept .dk svg{width:30px;height:30px}
+.dept .dk em{font-style:normal;font-size:11px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;opacity:.7}
+.dept h3{font-size:clamp(26px,3vw,34px);font-weight:700;letter-spacing:-.025em;line-height:1.1}
+.dept p{margin:0;max-width:30em;opacity:.8}
+.dept .dl{display:flex;flex-wrap:wrap;gap:6px;margin-top:auto}
+.dept .dl i{font-style:normal;font-size:12px;padding:4px 10px;border-radius:999px;border:1px solid currentColor;opacity:.75}
+.dept b{font-weight:600}
+.dept-auto{background:radial-gradient(ellipse 80% 90% at 100% 0%,rgba(160,125,62,.45),transparent 60%),linear-gradient(160deg,#2A231A,#16120D);color:#F2E6CC;border-color:#16120D}
+.dept-auto b{color:#D4BE91}
+.dept-style{background:radial-gradient(ellipse 80% 90% at 100% 0%,rgba(212,190,145,.6),transparent 60%),linear-gradient(160deg,#FBF8F2,#EFE6D6);color:var(--ivory)}
+.dept-style b{color:var(--gold-hi)}
+.dept-hero{padding-block:44px 34px;border-bottom:1px solid var(--line)}
+.dept-hero h1{font-size:clamp(32px,4.6vw,54px);font-weight:700;letter-spacing:-.03em;margin-top:8px}
+.dept-hero p{color:var(--mute);max-width:36em;font-size:17px;margin:12px 0 0}
+.dh-auto{background:radial-gradient(ellipse 70% 100% at 100% 0%,rgba(160,125,62,.4),transparent 60%),linear-gradient(160deg,#2A231A,#16120D);color:#F2E6CC}
+.dh-auto p,.dh-auto .crumbs,.dh-auto .crumbs a{color:#C9BBA0}
+.dh-auto .eyebrow{color:#D4BE91}
+.promo{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);border-radius:22px;overflow:hidden;border:1px solid var(--line-2);background:var(--ink-2)}
+.promo .pr-l{padding:30px;background:linear-gradient(160deg,#2A231A,#16120D);color:#F2E6CC;display:flex;flex-direction:column;gap:12px;align-items:flex-start}
+.promo h3{font-size:24px;font-weight:700;letter-spacing:-.02em}
+.promo .price{font-size:clamp(34px,4.4vw,46px);font-weight:800;letter-spacing:-.03em;color:#F6EBD3;line-height:1}
+.promo .pr-l p{margin:0;color:#C9BBA0}
+.pr-tags{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:6px}
+.pr-tags span{font-size:12px;font-weight:600;padding:5px 11px;border-radius:999px;border:1px solid rgba(212,190,145,.45);color:#E6D3AC}
+.promo .pr-r{padding:26px 28px;display:flex;flex-direction:column;gap:14px}
+.pr-h{font-size:12px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--gold)}
+.models{display:grid;grid-template-columns:repeat(auto-fill,minmax(112px,1fr));gap:8px}
+.models button{font:inherit;font-weight:600;font-size:14px;padding:11px 8px;border-radius:12px;border:1px solid var(--line-2);background:var(--ink);color:var(--ivory);transition:border-color .2s,background .2s}
+.models button:hover{border-color:var(--gold);background:var(--ink-3)}
+.promo small{color:var(--mute-2);font-size:12.5px}
 
 .steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;border:1px solid var(--line);border-radius:var(--r);overflow:hidden}
 .step{padding:26px 22px;border-left:1px solid var(--line);background:var(--ink-2)}
@@ -307,6 +341,10 @@ footer.foot p{margin:4px 0}
   .tabbar a.plus em{font-style:normal;color:var(--ivory)}
   .cats,.reqs{grid-template-columns:1fr}
   .cat.wide{grid-column:auto}
+  .depts,.promo{grid-template-columns:1fr}
+  .dept{min-height:250px;padding:24px}
+  .promo .pr-l,.promo .pr-r{padding:22px}
+  .models{grid-template-columns:repeat(3,minmax(0,1fr))}
   .grid2,.grid3{grid-template-columns:1fr}
   .grade-row{grid-template-columns:minmax(0,1fr) auto}
   .grade-row input[data-gnote]{grid-column:1/-1;grid-row:2}
@@ -369,7 +407,10 @@ const ICONS = {
   chat:'<path d="M4 5.5h16v10.5H10l-4.5 3.5V16H4z"/><path d="M8 9.5h8M8 12.5h5"/>',
   photo:'<path d="M3 6h18v13H3zM3 15l5-5 5 5 3-3 5 5"/><circle cx="16" cy="9.5" r="1.5"/>'
 };
-const ICON_KEYS = ['car','shirt','shoe','watch','bag','clutch','perfume','fabric','sofa','kids','home','used','gem'];
+ICONS.wheel='<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="3"/><path d="M12 3v6M12 15v6M3 12h6M15 12h6"/>';
+ICONS.gear='<circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M2 12h3M19 12h3M4.9 19.1L7 17M17 7l2.1-2.1"/>';
+ICONS.seat='<path d="M7 3h5a2 2 0 0 1 2 2v8H7z"/><path d="M5 13h12a2 2 0 0 1 2 2v2H5z"/><path d="M7 17v4M17 17v4"/>';
+const ICON_KEYS = ['car','wheel','gear','seat','shirt','shoe','watch','bag','clutch','perfume','fabric','sofa','kids','home','used','gem'];
 function svg(name, extra=''){ return `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" ${extra}>${ICONS[name]||ICONS.gem}</svg>`; }
 
 /* =========================================================
@@ -387,9 +428,26 @@ const DEFAULT_GRADES = [
   {id:'a_anp', name:'Аналог, окрашен в цвет', note:'Неоригинальная деталь, покрашена под ваш цвет.'}
 ];
 const FASHION = ['orig','lux','dup'];
+// Changan models sold in Russia; the cut is the front and rear part of the body
+const CHANGAN_MODELS = ['UNI-K','UNI-V','UNI-S','UNI-T','UNI-Z','Q05','Q07','CS35 Plus','CS55 Plus','CS75 Plus','CS95','Alsvin','Lamore','Hunter Plus'];
+const DEPTS = [
+  {id:'auto', name:'Авто', title:'Авто и запчасти', lead:'Распил Changan, кузов, диски, моторы и салон. Подбираем по VIN и привозим из Китая.', icon:'car'},
+  {id:'style', name:'Стиль и дом', title:'Одежда, стиль и дом', lead:'Одежда, обувь, часы, сумки, парфюмерия, детское, мебель и всё для дома.', icon:'shirt'}
+];
+const AUTO_IDS = ['cut','auto','wheels','motor','interior'];
+function deptOf(c){ return c.dept || (AUTO_IDS.includes(c.id)?'auto':'style'); }
+function deptCats(id){ return visibleCats().filter(c=>deptOf(c)===id); }
 const DEFAULT_CATS = [
-  {id:'auto', name:'Авто и запчасти', icon:'car', tagline:'Двери, капоты, крылья, распилы и любые детали под ваш VIN.', grades:['a_off','a_new','a_newp','a_anp'], sizeLabel:'Марка, модель, год / VIN',
-   subs:['Двери','Капоты','Крылья','Бамперы','Распил автомобиля','Ноускат','Фары и оптика','Двигатели и КПП','Диски и шины','Салон и сиденья']},
+  {id:'cut', dept:'auto', name:'Распил и разбор', icon:'car', tagline:'Передняя и задняя часть Changan и других марок. Разбор под запчасти.', grades:['a_off'], sizeLabel:'Марка, модель, год / VIN',
+   subs:CHANGAN_MODELS.map(m=>'Changan '+m).concat(['Распил других марок','Передняя часть','Задняя часть','Разбор под запчасти'])},
+  {id:'auto', dept:'auto', name:'Кузов и оптика', icon:'car', tagline:'Двери, капоты, крылья, бамперы, фары. Под ваш VIN и цвет.', grades:['a_off','a_new','a_newp','a_anp'], sizeLabel:'Марка, модель, год / VIN',
+   subs:['Двери','Капоты','Крылья','Бамперы','Ноускат','Фары и оптика','Зеркала','Стёкла','Решётки радиатора']},
+  {id:'wheels', dept:'auto', name:'Диски и шины', icon:'wheel', tagline:'Оригинальные и литые диски, шины, комплекты на сезон.', grades:['a_off','a_new','a_anp'], sizeLabel:'Марка, модель, год / размер диска',
+   subs:['Оригинальные диски','Литые диски','Кованые диски','Шины','Комплекты колёс','Колпаки и гайки']},
+  {id:'motor', dept:'auto', name:'Двигатели и КПП', icon:'gear', tagline:'Контрактные моторы, коробки и навесное.', grades:['a_off','a_new'], sizeLabel:'Марка, модель, год / VIN',
+   subs:['Двигатели','КПП и вариаторы','Турбины','Навесное оборудование','Радиаторы','Электрика']},
+  {id:'interior', dept:'auto', name:'Салон', icon:'seat', tagline:'Сиденья, панели, руль, обшивка, мультимедиа.', grades:['a_off','a_new'], sizeLabel:'Марка, модель, год / VIN',
+   subs:['Сиденья','Торпедо и панели','Руль и подушки','Обшивка дверей','Мультимедиа','Коврики']},
   {id:'clothes', name:'Одежда', icon:'shirt', tagline:'Оригинал, люкс-копия и дубликат. Мужская и женская.', grades:FASHION, sizeLabel:'Размер (RU / EU / INT)',
    subs:['Зимние куртки','Весенние куртки','Осенние куртки','Пуховики','Брюки','Джинсы','Рубашки','Платья','Костюмы','Футболки и поло','Худи и свитшоты','Трикотаж']},
   {id:'shoes', name:'Обувь', icon:'shoe', tagline:'Кроссовки, туфли, лоферы и любые модели.', grades:FASHION, sizeLabel:'Размер (EU / см по стельке)',
@@ -411,14 +469,15 @@ const DEFAULT_CATS = [
   {id:'home', name:'Для дома', icon:'home', tagline:'Постельное бельё, полотенца, посуда и текстиль.', grades:['orig','lux','dup'], sizeLabel:'Размер / комплектация',
    subs:['Постельное бельё','Полотенца','Тряпки и салфетки','Посуда','Кухонный текстиль','Пледы и покрывала','Декор']},
   {id:'used', name:'Б/У с историей', icon:'used', tagline:'Проверенные вещи с пробегом по честной цене.', grades:['used'], sizeLabel:'Размер / модель',
-   subs:['Одежда','Обувь','Часы','Сумки','Мебель','Автозапчасти']}
-].map(c=>({...c, hidden:false, subs:c.subs.map((n,i)=>({id:c.id+'-'+i, name:n}))}));
+   subs:['Одежда','Обувь','Часы','Сумки','Мебель']}
+].map(c=>({...c, dept:c.dept||'style', hidden:false, subs:c.subs.map((n,i)=>({id:c.id+'-'+i, name:n}))}));
 
 const DEFAULT_SITE = {
   brand:'SALIMOV BUYER', domain:'salimovchina.com',
   announce:'',
   heroTitle:'Найдём любую вещь *под ваш запрос*',
   heroLead:'Оставьте заявку с фото и размером. Мы найдём вещь и пришлём вам цену.',
+  cutPrice:'375 000 ₽', cutNote:'Мотор и коробка в комплект не входят. Доставка до вашего города считается отдельно.',
   phone:'+7 988 300-05-25', phoneCn:'+86 185 8928 5420', telegram:'@alicmopuc', wechat:'alicmopuc', email:'alicmopuc@gmail.com',
   about:'Сервис байеров: авто, одежда, часы, парфюмерия, мебель, текстиль и товары для дома под заказ.'
 };
@@ -535,6 +594,7 @@ function render(){
   const app = $('#app');
   if(h==='home') app.innerHTML = viewHome();
   else if(h==='catalog') app.innerHTML = viewCatalog();
+  else if(h==='auto'||h==='style') app.innerHTML = viewDept(h);
   else if(h.startsWith('cat-')) app.innerHTML = viewCategory(h.slice(4));
   else if(h==='new') { app.innerHTML = viewNew(); bindNew(); }
   else if(h==='feed') app.innerHTML = viewMy();
@@ -553,7 +613,7 @@ function renderChrome(){
   $('#brandName').textContent = s.brand || 'SALIMOV BUYER';
   $('#brandSub').textContent = s.domain || '';
   const r=S.route, p=me();
-  const links = [['home','Главная'],['catalog','Каталог'],['my','Мои заявки']];
+  const links = [['home','Главная'],['auto','Авто'],['style','Стиль и дом'],['my','Мои заявки']];
   $('#nav').innerHTML = links.map(([k,n])=>`<a href="#${k}" class="${(r===k||(k==='catalog'&&r.startsWith('cat-')))?'on':''}">${n}</a>`).join('');
   $('#who').innerHTML = (S.isAdmin?`<a class="btn sm" href="#admin" title="Видно только вам">${svg('shield','style="width:16px;height:16px"')}Админка</a>`:'') + `<a class="btn gold sm" href="#new">Оставить заявку</a>`;
   const tabs = [['home','Главная','gem'],['catalog','Каталог','grid'],['new','Заявка','plus'],['my','Мои','list'],['contacts','Связь','chat']];
@@ -571,7 +631,7 @@ function renderChrome(){
       ${s.telegram?`<p>Telegram: <span class="copy">${esc(s.telegram)}</span></p>`:''}
       ${s.wechat?`<p>WeChat ID: <span class="copy">${esc(s.wechat)}</span></p>`:''}
       <p>Почта: <span class="copy">${esc(s.email)}</span></p></div>
-    <div><h5>Разделы</h5>${visibleCats().slice(0,8).map(c=>`<p><a href="#cat-${esc(c.id)}" style="color:var(--mute)">${esc(c.name)}</a></p>`).join('')}</div>`;
+    <div><h5>Разделы</h5><p><a href="#auto" style="color:var(--mute)">Авто и запчасти</a></p>${deptCats('style').slice(0,7).map(c=>`<p><a href="#cat-${esc(c.id)}" style="color:var(--mute)">${esc(c.name)}</a></p>`).join('')}</div>`;
 }
 
 /* =========================================================
@@ -608,17 +668,53 @@ function reqGrid(list, emptyHtml){
   return `<div class="reqs">${list.map(reqCard).join('')}</div>`;
 }
 
+function deptCard(dp){
+  const cats=deptCats(dp.id);
+  return `<a class="dept dept-${dp.id}" href="#${dp.id}">
+    <span class="dk">${svg(dp.icon)}<em>Отдел</em></span>
+    <h3>${esc(dp.title)}</h3><p>${esc(dp.lead)}</p>
+    <span class="dl">${cats.slice(0,6).map(c=>`<i>${esc(c.name)}</i>`).join('')}</span>
+    <b>Перейти →</b></a>`;
+}
+function cutPromo(){
+  const c=catById('cut'); if(!c || c.hidden) return '';
+  const models=c.subs.filter(x=>/^changan /i.test(x.name));
+  return `<div class="promo">
+    <div class="pr-l"><div class="eyebrow" style="color:var(--gold-lo)">Распил Changan</div>
+      <h3>Передняя и задняя часть</h3>
+      <div class="price">${esc(S.site.cutPrice||'')}</div>
+      <p>${esc(S.site.cutNote||'')}</p>
+      <div class="pr-tags"><span>Без мотора</span><span>Без коробки</span><span>Цена без доставки</span></div>
+      <button class="btn" data-act="new" data-cat="cut" data-sub="${esc(models[0]?models[0].name:'')}" style="background:#F6EBD3;color:#1F1A13;border-color:#F6EBD3">Оставить заявку на распил</button></div>
+    <div class="pr-r"><div class="pr-h">Модели</div><div class="models">${models.map(m=>`<button data-act="new" data-cat="cut" data-sub="${esc(m.name)}">${esc(m.name.replace(/^changan\s+/i,''))}</button>`).join('')}</div>
+      <small>Нажмите на модель, чтобы оставить заявку. Нет вашей модели? Выберите любую и напишите в комментарии.</small></div>
+  </div>`;
+}
+function viewDept(id){
+  const dp=DEPTS.find(x=>x.id===id)||DEPTS[1], cats=deptCats(dp.id);
+  return `<section class="dept-hero dh-${dp.id}"><div class="wrap">
+    <div class="crumbs"><a href="#home">Главная</a> / ${esc(dp.title)}</div>
+    <div class="eyebrow" style="margin-top:14px">Отдел</div><h1>${esc(dp.title)}</h1><p>${esc(dp.lead)}</p>
+  </div></section>
+  <section class="block" style="padding-top:28px"><div class="wrap">${modeBanner()}
+    ${dp.id==='auto'?cutPromo():''}
+    <div class="sec-head" style="${dp.id==='auto'?'margin-top:44px':''}"><h2>${dp.id==='auto'?'Все автозапчасти':'Разделы'}</h2></div>
+    <div class="cats">${cats.map(c=>catCard(c,false)).join('')}</div>
+    <p class="muted" style="margin-top:22px">${dp.id==='auto'?'Ищете одежду или товары для дома? <a href="#style" style="color:var(--gold-hi);font-weight:600">Отдел «Стиль и дом» →</a>':'Нужны автозапчасти? <a href="#auto" style="color:var(--gold-hi);font-weight:600">Отдел «Авто» →</a>'}</p>
+  </div></section>`;
+}
 function viewHome(){
   const s=S.site, cats=visibleCats();
   return `
   <section class="hero"><div class="wrap">
     <h1>${fmtTitle(s.heroTitle)}</h1>
     <p class="lead">${esc(s.heroLead)}</p>
-    <div class="ctas"><a class="btn gold" href="#new">Оставить заявку</a><a class="btn" href="#catalog">Каталог</a></div>
+    <div class="ctas"><a class="btn gold" href="#new">Оставить заявку</a><a class="btn" href="#auto">${svg('car','style="width:18px;height:18px"')}Авто</a><a class="btn" href="#style">${svg('shirt','style="width:18px;height:18px"')}Стиль и дом</a></div>
   </div></section>
   <section class="block" style="padding-top:24px"><div class="wrap">${modeBanner()}
-    <div class="sec-head"><h2>Разделы</h2></div>
-    <div class="cats">${cats.map(c=>catCard(c,false)).join('')}</div>
+    <div class="sec-head"><h2>Два отдела</h2></div>
+    <div class="depts">${DEPTS.map(deptCard).join('')}</div>
+    <div style="margin-top:28px">${cutPromo()}</div>
   </div></section>
   <section class="block" style="padding-top:0"><div class="wrap">
     <div class="sec-head"><h2>Как это работает</h2></div>
@@ -636,14 +732,14 @@ function viewCatalog(){
     <div class="crumbs"><a href="#home">Главная</a> / Каталог</div>
     <h1>Каталог разделов</h1><p>${cats.length} разделов и ${cats.reduce((a,c)=>a+c.subs.length,0)} подразделов. Не нашли нужное? Оставьте заявку в ближайшем разделе и опишите вещь.</p>
   </div></section>
-  <section class="block"><div class="wrap">${modeBanner()}<div class="cats">${cats.map(c=>catCard(c,false)).join('')}</div></div></section>`;
+  <section class="block"><div class="wrap">${modeBanner()}${DEPTS.map(dp=>`<div class="sec-head" style="margin-top:${dp.id==='auto'?0:44}px"><h2>${esc(dp.title)}</h2><a class="btn sm" href="#${dp.id}">Весь отдел →</a></div><div class="cats">${deptCats(dp.id).map(c=>catCard(c,false)).join('')}</div>`).join('')}</div></section>`;
 }
 
 function viewCategory(id){
   const c=catById(id);
   if(!c) return `<section class="block"><div class="wrap"><div class="empty"><h3>Раздел не найден</h3><p>Возможно, его переименовали или скрыли.</p><a class="btn" href="#catalog">В каталог</a></div></div></section>`;
   return `<section class="cat-hero"><div class="wrap">
-    <div class="crumbs"><a href="#home">Главная</a> / <a href="#catalog">Каталог</a> / ${esc(c.name)}</div>
+    <div class="crumbs"><a href="#home">Главная</a> / <a href="#${deptOf(c)}">${esc((DEPTS.find(x=>x.id===deptOf(c))||{}).title||'Каталог')}</a> / ${esc(c.name)}</div>
     <div class="row"><div><div class="eyebrow">Раздел</div><h1 style="margin-top:10px">${esc(c.name)}</h1><p>${esc(c.tagline||'')}</p></div>
       <button class="btn gold" data-act="new" data-cat="${esc(c.id)}">Оставить заявку в разделе</button></div>
     <div class="grades">${c.grades.map(g=>`<span class="chip g">${esc(gradeName(g))}</span>`).join('')}</div>
@@ -679,10 +775,10 @@ function viewNew(){
       ${isBlocked(S.uid)?`<div class="banner">Ваш аккаунт ограничен администратором. Свяжитесь с поддержкой.</div>`:''}
       <div class="card stack">
         <div><div class="eyebrow">Шаг 1</div><h3>Раздел и подраздел</h3></div>
-        <label class="f">Раздел<select class="input" id="nCat">${visibleCats().map(x=>`<option value="${esc(x.id)}" ${x.id===d.cat?'selected':''}>${esc(x.name)}</option>`).join('')}</select></label>
+        <label class="f">Раздел<select class="input" id="nCat">${DEPTS.map(dp=>`<optgroup label="${esc(dp.title)}">${deptCats(dp.id).map(x=>`<option value="${esc(x.id)}" ${x.id===d.cat?'selected':''}>${esc(x.name)}</option>`).join('')}</optgroup>`).join('')}</select></label>
         <div><div class="f" style="margin-bottom:8px;font-size:12.5px;font-weight:600;color:var(--mute)">Подраздел</div>
           <div class="opt-row" id="nSubs">${(c?c.subs:[]).map(s=>`<button type="button" class="opt ${d.sub===s.name?'on':''}" data-sub="${esc(s.name)}">${esc(s.name)}</button>`).join('')}</div></div>
-        <div><div class="f" style="margin-bottom:8px;font-size:12.5px;font-weight:600;color:var(--mute)">${c&&c.id==='auto'?'Какая деталь нужна':'Класс / состояние'}</div>
+        <div><div class="f" style="margin-bottom:8px;font-size:12.5px;font-weight:600;color:var(--mute)">${c&&deptOf(c)==='auto'?'Какая деталь нужна':'Класс / состояние'}</div>
           <div class="opt-row" id="nGrades">${(c?c.grades:[]).map(g=>`<button type="button" class="opt ${d.grade===g?'on':''}" data-grade="${esc(g)}">${esc(gradeName(g))}</button>`).join('')}</div></div>
       </div>
       <div class="card stack">
@@ -690,7 +786,7 @@ function viewNew(){
         <label class="f">Название или модель<input class="input" id="nTitle" required maxlength="140" placeholder="Например: куртка Moncler Maya, чёрная" value="${esc(d.title||'')}"></label>
         <div class="grid2">
           <label class="f">${esc(c?c.sizeLabel||'Размер':'Размер')}<input class="input" id="nSize" maxlength="80" value="${esc(d.size||'')}"></label>
-          <label class="f">${c&&c.id==='auto'?'Цвет / код краски':'Цвет'}<input class="input" id="nColor" maxlength="60" value="${esc(d.color||'')}"></label>
+          <label class="f">${c&&deptOf(c)==='auto'?'Цвет / код краски':'Цвет'}<input class="input" id="nColor" maxlength="60" value="${esc(d.color||'')}"></label>
           <label class="f">Количество<input class="input" id="nQty" maxlength="20" value="${esc(d.qty||'1')}"></label>
           <label class="f">Бюджет<input class="input" id="nBudget" maxlength="60" placeholder="до 30 000 ₽" value="${esc(d.budget||'')}"></label>
         </div>
@@ -1024,6 +1120,7 @@ function adminCatalog(){
       <div class="grid2" style="margin-top:12px"><label class="f">Название<input class="input" data-cf="name" data-ci="${i}" value="${esc(c.name)}"></label>
         <label class="f">Подпись поля размера<input class="input" data-cf="sizeLabel" data-ci="${i}" value="${esc(c.sizeLabel||'')}"></label></div>
       <label class="f">Описание<input class="input" data-cf="tagline" data-ci="${i}" value="${esc(c.tagline||'')}"></label>
+      <div><div class="f" style="margin-bottom:8px">Отдел</div><div class="opt-row">${DEPTS.map(dp=>`<button class="opt ${deptOf(c)===dp.id?'on':''}" data-cdept="${i}" data-dp="${dp.id}">${esc(dp.title)}</button>`).join('')}</div></div>
       <div><div class="f" style="margin-bottom:8px">Иконка</div><div class="opt-row">${ICON_KEYS.map(k=>`<button class="opt ${c.icon===k?'on':''}" data-cicon="${i}" data-k="${k}" aria-label="${k}" style="padding:7px 10px;display:grid;place-items:center">${svg(k,'style="width:18px;height:18px"')}</button>`).join('')}</div></div>
       <div><div class="f" style="margin-bottom:8px">Классы в разделе</div><div class="opt-row">${E.grades.map(g=>`<button class="opt ${c.grades.includes(g.id)?'on':''}" data-cgrade="${i}" data-g="${esc(g.id)}">${esc(g.name)}</button>`).join('')}</div></div>
       <div><div class="f" style="margin-bottom:8px">Подразделы</div><div class="sub-list">${c.subs.map((s,j)=>`<span class="sub-ed"><input data-sname="${i}" data-sj="${j}" value="${esc(s.name)}" size="${Math.max(6,s.name.length)}" aria-label="Подраздел"><button data-sdel="${i}" data-sj="${j}" aria-label="Удалить подраздел">×</button></span>`).join('')}</div>
@@ -1042,6 +1139,7 @@ function adminSite(){
   return `<div class="card stack"><h3>Главная страница</h3>
     ${F('brand','Название бренда')}${F('domain','Подпись под логотипом')}${F('announce','Бегущая строка сверху','Оставьте пустым, чтобы скрыть')}
     ${F('heroTitle','Главный заголовок','Слово в *звёздочках* выделяется золотым курсивом')}${F('heroLead','Подзаголовок','',true)}${F('about','Текст в подвале','',true)}</div>
+  <div class="card stack" style="margin-top:14px"><h3>Распил Changan</h3><div class="grid2">${F('cutPrice','Цена распила')}${F('cutNote','Пояснение под ценой')}</div></div>
   <div class="card stack" style="margin-top:14px"><h3>Контакты</h3><div class="grid2">${F('phone','Телефон (Россия)')}${F('phoneCn','Телефон (Китай)')}${F('telegram','Telegram')}${F('wechat','WeChat ID')}${F('email','Почта')}</div></div>
   <div class="savebar"><span class="muted" style="font-size:13px;margin-right:auto">Изменения увидят все посетители</span><button class="btn sm" data-act="sreset">Отменить</button><button class="btn gold sm" data-act="ssave">Сохранить</button></div>`;
 }
@@ -1100,6 +1198,7 @@ document.addEventListener('click', async e=>{
   if(E){
     if(d.cmove!==undefined){ e.preventDefault(); const i=+d.cmove, j=i+(+d.d); if(j<0||j>=E.cats.length) return; [E.cats[i],E.cats[j]]=[E.cats[j],E.cats[i]]; catMark(); render(); return; }
     if(d.cicon!==undefined){ E.cats[+d.cicon].icon=d.k; catMark(); render(); return; }
+    if(d.cdept!==undefined){ E.cats[+d.cdept].dept=d.dp; catMark(); render(); return; }
     if(d.cgrade!==undefined){ const c=E.cats[+d.cgrade]; c.grades = c.grades.includes(d.g)?c.grades.filter(x=>x!==d.g):[...c.grades,d.g]; catMark(); render(); return; }
     if(d.sdel!==undefined){ E.cats[+d.sdel].subs.splice(+d.sj,1); catMark(); render(); return; }
     if(d.sadd!==undefined){ const i=+d.sadd; const inp=$('#newSub'+i); const v=inp.value.trim(); if(!v) return; E.cats[i].subs.push({id:E.cats[i].id+'-'+uidGen().slice(-5), name:v}); catMark(); render(); setTimeout(()=>{ const n=$('#newSub'+i); if(n) n.focus(); }); return; }
@@ -1111,7 +1210,7 @@ document.addEventListener('click', async e=>{
     if(d.act==='creset'){ CAT_EDIT=null; S.catDirty=false; render(); return; }
     if(d.act==='cdefaults'){ if(!S.cdefConfirm){ S.cdefConfirm=true; render(); return; } S.cdefConfirm=false; CAT_EDIT={cats:JSON.parse(JSON.stringify(DEFAULT_CATS)), grades:JSON.parse(JSON.stringify(DEFAULT_GRADES))}; catMark(); render(); return; }
     if(d.act==='csave'){
-      const clean={grades:E.grades.map(g=>({id:g.id,name:g.name.trim()||'Класс',note:g.note||''})), cats:E.cats.map(c=>({id:c.id,name:c.name.trim()||'Раздел',icon:c.icon,tagline:c.tagline||'',grades:c.grades,sizeLabel:c.sizeLabel||'Размер',hidden:!!c.hidden,subs:c.subs.filter(s=>s.name.trim()).map(s=>({id:s.id,name:s.name.trim()}))}))};
+      const clean={v2:true, grades:E.grades.map(g=>({id:g.id,name:g.name.trim()||'Класс',note:g.note||''})), cats:E.cats.map(c=>({id:c.id,dept:deptOf(c),name:c.name.trim()||'Раздел',icon:c.icon,tagline:c.tagline||'',grades:c.grades,sizeLabel:c.sizeLabel||'Размер',hidden:!!c.hidden,subs:c.subs.filter(s=>s.name.trim()).map(s=>({id:s.id,name:s.name.trim()}))}))};
       try{ await put('config','catalog',clean); CAT_EDIT=null; S.catDirty=false; toast('Разделы сохранены'); render(); }catch(ex){ toast('Не удалось сохранить разделы'); } return; }
   }
   if(d.act==='sreset'){ SITE_EDIT=null; render(); return; }
