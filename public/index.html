@@ -5,12 +5,12 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="description" content="Salimov Buyer: найдём любую вещь под ваш запрос. Авто и запчасти, одежда, обувь, часы, сумки, парфюмерия, мебель, текстиль и товары для дома.">
 <meta name="theme-color" content="#F2ECE1">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%2317150F'/%3E%3Ctext x='16' y='22' font-family='Arial' font-weight='700' font-size='17' fill='white' text-anchor='middle'%3ES%3C/text%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect x='6' y='6' width='28' height='28' transform='rotate(45 20 20)' fill='%23F2ECE1' stroke='%23A07D3E' stroke-width='1.6'/%3E%3Crect x='9.5' y='9.5' width='21' height='21' transform='rotate(45 20 20)' fill='%231F1A13'/%3E%3Ctext x='20' y='26.5' text-anchor='middle' font-family='Georgia,serif' font-style='italic' font-size='18' fill='%23F2E6CC'%3ES%3C/text%3E%3C/svg%3E">
 <style>[hidden]{display:none!important}body{margin:0}img{max-width:100%}:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}</style>
 <title>Salimov Buyer</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Unbounded:wght@500;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Unbounded:wght@500;600&family=Cormorant+Garamond:ital,wght@1,500&display=swap">
 <style>
 /* Layout: malachite-black salon. Sticky header, editorial hero with a grade "hallmark plate",
    catalog grid, request feed, admin console. Single committed dark look (luxury vitrine). */
@@ -51,7 +51,7 @@ h1,h2,h3{font-family:var(--f-display);font-weight:700;line-height:1.12;margin:0;
 header.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:50;background:rgba(242,236,225,.86);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
 header.top .wrap{display:flex;align-items:center;gap:20px;height:64px}
 .brand{display:flex;align-items:center;gap:11px;color:var(--ivory);flex-shrink:0}
-.brand .seal{width:36px;height:36px;border-radius:10px;background:var(--ivory);display:grid;place-items:center;font-family:var(--f-mark);font-size:15px;font-weight:600;color:var(--ink-2)}
+.brand .seal{width:40px;height:40px;flex:none;display:block}.brand .seal svg{width:100%;height:100%;display:block}
 .brand b{font-family:var(--f-mark);font-weight:600;font-size:13.5px;letter-spacing:.08em}
 .brand small{display:block;font-size:11px;color:var(--mute-2);margin-top:1px;font-weight:600}
 nav.main{display:flex;gap:4px;margin-left:auto}
@@ -330,7 +330,7 @@ footer.foot p{margin:4px 0}
 <header class="top">
   <div class="wrap">
     <a class="brand" href="#home" aria-label="На главную">
-      <span class="seal">S</span>
+      <span class="seal"><svg viewBox="0 0 40 40" aria-hidden="true"><rect x="8" y="8" width="24" height="24" transform="rotate(45 20 20)" fill="none" stroke="#A07D3E" stroke-width="1.1"/><rect x="10.6" y="10.6" width="18.8" height="18.8" transform="rotate(45 20 20)" fill="#1F1A13"/><text x="20" y="25.4" text-anchor="middle" font-family="Cormorant Garamond, Georgia, serif" font-style="italic" font-weight="500" font-size="16" fill="#F2E6CC">S</text></svg></span>
       <span><b id="brandName">SALIMOV BUYER</b><small id="brandSub">.COM · BUYER SERVICE</small></span>
     </a>
     <nav class="main" id="nav"></nav>
@@ -563,7 +563,7 @@ function renderChrome(){
     : k==='contacts' ? `<a href="#" data-act="contacts" role="button">${svg(ic)}${n}</a>`
     : `<a href="#${k}" class="${(r===k||(k==='catalog'&&r.startsWith('cat-')))?'on':''}">${svg(ic)}${n}</a>`).join('');
   $('#foot').innerHTML = `
-    <div><div class="brand" style="margin-bottom:14px"><span class="seal">S</span><span><b>${esc(s.brand)}</b><small>${esc(s.domain)}</small></span></div>
+    <div><div class="brand" style="margin-bottom:14px"><span class="seal"><svg viewBox="0 0 40 40" aria-hidden="true"><rect x="8" y="8" width="24" height="24" transform="rotate(45 20 20)" fill="none" stroke="#A07D3E" stroke-width="1.1"/><rect x="10.6" y="10.6" width="18.8" height="18.8" transform="rotate(45 20 20)" fill="#1F1A13"/><text x="20" y="25.4" text-anchor="middle" font-family="Cormorant Garamond, Georgia, serif" font-style="italic" font-weight="500" font-size="16" fill="#F2E6CC">S</text></svg></span><span><b>${esc(s.brand)}</b><small>${esc(s.domain)}</small></span></div>
       <p style="max-width:34em">${esc(s.about)}</p></div>
     <div><h5>Связь</h5>
       ${s.phone?`<p>Россия: <span class="copy">${esc(s.phone)}</span></p>`:''}
@@ -944,7 +944,7 @@ function viewAdmin(){
   if(t==='users') body=adminUsers();
   if(t==='catalog') body=adminCatalog();
   if(t==='site') body=adminSite();
-  return `<div class="adm-top"><div class="wrap"><a class="brand" href="#admin"><span class="seal">S</span><span><b>${esc(S.site.brand)}</b><small>ADMIN CONSOLE</small></span></a>
+  return `<div class="adm-top"><div class="wrap"><a class="brand" href="#admin"><span class="seal"><svg viewBox="0 0 40 40" aria-hidden="true"><rect x="8" y="8" width="24" height="24" transform="rotate(45 20 20)" fill="none" stroke="#A07D3E" stroke-width="1.1"/><rect x="10.6" y="10.6" width="18.8" height="18.8" transform="rotate(45 20 20)" fill="#1F1A13"/><text x="20" y="25.4" text-anchor="middle" font-family="Cormorant Garamond, Georgia, serif" font-style="italic" font-weight="500" font-size="16" fill="#F2E6CC">S</text></svg></span><span><b>${esc(S.site.brand)}</b><small>ADMIN CONSOLE</small></span></a>
     <span class="lock" style="margin-left:auto">Только владелец</span><a class="btn sm" href="#home">Открыть сайт</a><button class="btn sm" data-act="logout">Выйти</button></div></div>
   <section class="cat-hero" style="padding-block:30px 24px"><div class="wrap">
     <div class="row"><div><div class="eyebrow">Управление</div><h1 style="margin-top:8px;font-size:clamp(36px,5vw,56px)">Админ-панель</h1></div>
