@@ -33,7 +33,7 @@
 *{box-sizing:border-box}
 html{scroll-behavior:smooth;-webkit-text-size-adjust:100%;text-size-adjust:100%}
 body{background:var(--ink);color:var(--ivory);font-family:var(--f-body);font-size:15px;line-height:1.55;-webkit-font-smoothing:antialiased;min-height:100vh}
-body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:60;background:var(--ink)}
+html{background:#F2ECE1}
 a{color:var(--ivory);text-decoration:none}
 button,input,select,textarea{font:inherit;color:inherit}
 button{cursor:pointer}
@@ -48,7 +48,7 @@ h1,h2,h3{font-family:var(--f-display);font-weight:700;line-height:1.12;margin:0;
 /* announcement + header */
 .announce{background:linear-gradient(90deg,var(--gold-lo),var(--gold),var(--gold-lo));color:#1a140a;font-size:12.5px;font-weight:600;text-align:center;padding-block:7px}
 .announce .wrap{display:flex;justify-content:center}
-header.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:50;background:rgba(242,236,225,.86);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+header.top{position:sticky;top:0;z-index:50;padding-top:env(safe-area-inset-top,0px);background:#F2ECE1;border-bottom:1px solid var(--line)}
 header.top .wrap{display:flex;align-items:center;gap:20px;height:64px}
 .brand{display:flex;align-items:center;gap:11px;color:var(--ivory);flex-shrink:0}
 .brand .seal{width:40px;height:40px;flex:none;display:block}.brand .seal svg{width:100%;height:100%;display:block}
@@ -303,7 +303,7 @@ table.tbl{width:100%;border-collapse:collapse;font-size:13.5px;min-width:760px}
 .toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
 
 body.admin-mode #announce,body.admin-mode header.top,body.admin-mode footer.foot,body.admin-mode .tabbar{display:none}
-.adm-top{position:sticky;top:env(safe-area-inset-top,0px);z-index:50;background:var(--ink-2);border-bottom:1px solid var(--line)}
+.adm-top{position:sticky;top:0;padding-top:env(safe-area-inset-top,0px);z-index:50;background:var(--ink-2);border-bottom:1px solid var(--line)}
 .adm-top .wrap{display:flex;align-items:center;gap:14px;height:64px}
 .adm-top .lock{font-size:11px;font-weight:700;letter-spacing:.1em;color:var(--gold);border:1px solid var(--line-2);border-radius:999px;padding:5px 10px;text-transform:uppercase}
 footer.foot{border-top:1px solid var(--line);padding-block:36px 130px;color:var(--mute);font-size:13.5px}
