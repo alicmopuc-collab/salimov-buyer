@@ -120,12 +120,22 @@ head = '''<!doctype html>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="description" content="Salimov Buyer: найдём любую вещь под ваш запрос. Авто и запчасти, одежда, обувь, часы, сумки, парфюмерия, мебель, текстиль и товары для дома.">
 <meta name="theme-color" content="#F2ECE1">
+<script>if(/tgWebApp/.test(location.hash))document.write('<script src="https://telegram.org/js/telegram-web-app.js"><\\/script>')</script>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect x='6' y='6' width='28' height='28' transform='rotate(45 20 20)' fill='%23F2ECE1' stroke='%23A07D3E' stroke-width='1.6'/%3E%3Crect x='9.5' y='9.5' width='21' height='21' transform='rotate(45 20 20)' fill='%231F1A13'/%3E%3Ctext x='20' y='26.5' text-anchor='middle' font-family='Georgia,serif' font-style='italic' font-size='18' fill='%23F2E6CC'%3ES%3C/text%3E%3C/svg%3E">
-<style>[hidden]{display:none!important}body{margin:0}img{max-width:100%}:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}</style>
+<style>[hidden]{display:none!important}body{margin:0}img{max-width:100%}:root{padding-bottom:env(safe-area-inset-bottom,0px)}</style>
 '''
 s = s.replace('<meta name="claude:viewport-fit-sides" content="cover">\n', '')
 a = s.index('</style>') + len('</style>')
 s = head + s[:a] + '\n</head>\n<body>\n' + s[a:] + '\n</body>\n</html>\n'
+R("async function init(){ S.uid='me';", """async function init(){ S.uid='me';
+  const TW = window.Telegram && window.Telegram.WebApp;
+  if(TW && TW.initData){
+    try{ TW.ready(); TW.expand(); TW.setHeaderColor('#F2ECE1'); TW.setBackgroundColor('#F2ECE1'); if(TW.disableVerticalSwipes) TW.disableVerticalSwipes(); }catch(e){}
+    document.body.classList.add('in-tg');
+    const u=(TW.initDataUnsafe||{}).user;
+    if(u && !lsGet(ME)) lsSet(ME, {name:[u.first_name,u.last_name].filter(Boolean).join(' '), contact:u.username?'@'+u.username:''});
+    history.replaceState(null,'',location.pathname); S.route='home';
+  }""")
 R("setInterval(()=>{ if(!document.hidden && !openModalFn",
   "setInterval(()=>{ const ae=document.activeElement; if(ae && /^(INPUT|TEXTAREA|SELECT)$/.test(ae.tagName)) return; if(S.route==='admin' && !S.isAdmin) return; if(!document.hidden && !openModalFn")
 open('/home/user/salimov-site/public/index.html', 'w').write(s)

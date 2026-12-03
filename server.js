@@ -65,7 +65,7 @@ const store = {
   },
 };
 
-const { handle, configured } = createApi(store, { ...process.env, SECRET });
+const { handle, setupMiniApp, configured } = createApi(store, { ...process.env, SECRET });
 
 const MIME = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.css': 'text/css; charset=utf-8', '.png': 'image/png', '.jpg': 'image/jpeg', '.webp': 'image/webp', '.svg': 'image/svg+xml', '.ico': 'image/x-icon', '.webmanifest': 'application/manifest+json' };
 function serveFile(res, file, cache) {
@@ -85,4 +85,4 @@ http.createServer(async (req, res) => {
   const file = path.join(PUBLIC, path.normalize(rel).replace(/^(\.\.[/\\])+/, ''));
   if (!file.startsWith(PUBLIC)) { res.writeHead(403); return res.end(); }
   return serveFile(res, file, rel.endsWith('.html') ? 'no-cache' : 'public, max-age=3600');
-}).listen(PORT, process.env.HOST || '0.0.0.0', () => console.log(`Salimov Buyer on :${PORT} (telegram ${configured.telegram ? 'on' : 'off'}, admin ${configured.admin ? 'on' : 'NO PASSWORD SET'})`));
+}).listen(PORT, process.env.HOST || '0.0.0.0', () => (setupMiniApp().catch(() => {}), console.log(`Salimov Buyer on :${PORT} (telegram ${configured.telegram ? 'on' : 'off'}, admin ${configured.admin ? 'on' : 'NO PASSWORD SET'})`)));
