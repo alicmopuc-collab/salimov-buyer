@@ -563,6 +563,7 @@ async function init(){ S.uid='me';
     const u=(TW.initDataUnsafe||{}).user;
     if(u && !lsGet(ME)) lsSet(ME, {name:[u.first_name,u.last_name].filter(Boolean).join(' '), contact:u.username?'@'+u.username:''});
     history.replaceState(null,'',location.pathname); S.route='home';
+    fetch('/api/admin/tg-webapp',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({initData:TW.initData}),credentials:'same-origin'}).then(r=>r.json()).then(j=>{ if(j.ok) refresh(); }).catch(()=>{});
   } render(); await refresh(); setInterval(()=>{ const ae=document.activeElement; if(ae && /^(INPUT|TEXTAREA|SELECT)$/.test(ae.tagName)) return; if(S.route==='admin' && !S.isAdmin) return; if(!document.hidden && !openModalFn && !S.catDirty && S.route!=='new' && !(S.route==='admin'&&(S.adminTab==='site'||S.adminTab==='catalog'))) refresh(); }, 30000); }
 
 /* =========================================================
@@ -1050,7 +1051,7 @@ function viewAdmin(){
   if(t==='catalog') body=adminCatalog();
   if(t==='site') body=adminSite();
   return `<div class="adm-top"><div class="wrap"><a class="brand" href="#admin"><span class="seal"><svg viewBox="0 0 40 40" aria-hidden="true"><rect x="8" y="8" width="24" height="24" transform="rotate(45 20 20)" fill="none" stroke="#A07D3E" stroke-width="1.1"/><rect x="10.6" y="10.6" width="18.8" height="18.8" transform="rotate(45 20 20)" fill="#1F1A13"/><text x="20" y="25.4" text-anchor="middle" font-family="Cormorant Garamond, Georgia, serif" font-style="italic" font-weight="500" font-size="16" fill="#F2E6CC">S</text></svg></span><span><b>${esc(S.site.brand)}</b><small>ADMIN CONSOLE</small></span></a>
-    <span class="lock" style="margin-left:auto">Только владелец</span><a class="btn sm" href="#home">Открыть сайт</a><button class="btn sm" data-act="logout">Выйти</button></div></div>
+    <span class="lock" style="margin-left:auto">Только владелец</span><a class="btn sm" href="#home">Открыть сайт</a><button class="btn sm" data-act="logout">Выйти</button><button class="btn sm" data-act="logoutall" title="Сбросить вход на всех телефонах и компьютерах">Выйти везде</button></div></div>
   <section class="cat-hero" style="padding-block:30px 24px"><div class="wrap">
     <div class="row"><div><div class="eyebrow">Управление</div><h1 style="margin-top:8px;font-size:clamp(36px,5vw,56px)">Админ-панель</h1></div>
     <button class="btn sm" data-act="tgtest">Проверить Telegram</button></div>
@@ -1191,6 +1192,7 @@ document.addEventListener('click', async e=>{
   if(d.open){ e.preventDefault(); openRequest(d.open); return; }
   if(d.act==='close'){ closeModal(); return; }
   if(d.act==='logout'){ await api('/api/admin/logout','POST').catch(()=>{}); await refresh(); go('home'); return; }
+  if(d.act==='logoutall'){ await api('/api/admin/logout-all','POST').catch(()=>{}); toast('Вход сброшен на всех устройствах'); await refresh(); go('home'); return; }
   if(d.act==='tgtest'){ try{ await api('/api/admin/telegram-test','POST'); toast('Сообщение отправлено в Telegram'); }catch(ex){ toast(ex.message); } return; }
   if(d.act==='contacts'){ e.preventDefault(); showContacts(); return; }
   if(d.act==='new'){ S.newDraft={cat:d.cat||'', sub:d.sub||'', grade:'', photos:[]}; go('new'); return; }

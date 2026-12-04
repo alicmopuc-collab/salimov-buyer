@@ -93,7 +93,7 @@ s = s[:a] + '''  if(!S.isAdmin) return `<section class="block"><div class="wrap"
     <div class="muted" id="lErr" style="font-size:14px"></div>
     <a class="muted" href="#home" style="font-size:13px">← Вернуться на сайт</a></form></div></section>`;''' + s[b:]
 R("""    <span class="lock" style="margin-left:auto">Только владелец</span><a class="btn sm" href="#home">Открыть сайт</a></div></div>""",
-  """    <span class="lock" style="margin-left:auto">Только владелец</span><a class="btn sm" href="#home">Открыть сайт</a><button class="btn sm" data-act="logout">Выйти</button></div></div>""")
+  """    <span class="lock" style="margin-left:auto">Только владелец</span><a class="btn sm" href="#home">Открыть сайт</a><button class="btn sm" data-act="logout">Выйти</button><button class="btn sm" data-act="logoutall" title="Сбросить вход на всех телефонах и компьютерах">Выйти везде</button></div></div>""")
 R("""<span class="muted" style="font-size:13px">${S.mode==='shared'?'Общие данные · обновляются в реальном времени':'Демо-режим · данные этого браузера'}</span>""",
   """<button class="btn sm" data-act="tgtest">Проверить Telegram</button>""")
 R("  if(e.target.id==='profileForm'){ e.preventDefault(); saveProfile(); }",
@@ -102,6 +102,7 @@ R("  if(e.target.id==='profileForm'){ e.preventDefault(); saveProfile(); }",
 R("  if(d.act==='close'){ closeModal(); return; }",
   """  if(d.act==='close'){ closeModal(); return; }
   if(d.act==='logout'){ await api('/api/admin/logout','POST').catch(()=>{}); await refresh(); go('home'); return; }
+  if(d.act==='logoutall'){ await api('/api/admin/logout-all','POST').catch(()=>{}); toast('Вход сброшен на всех устройствах'); await refresh(); go('home'); return; }
   if(d.act==='tgtest'){ try{ await api('/api/admin/telegram-test','POST'); toast('Сообщение отправлено в Telegram'); }catch(ex){ toast(ex.message); } return; }""")
 # users tab: no blocking
 R("""<th>Заявок</th><th>Доступ</th>""", """<th>Заявок</th>""")
@@ -135,6 +136,7 @@ R("async function init(){ S.uid='me';", """async function init(){ S.uid='me';
     const u=(TW.initDataUnsafe||{}).user;
     if(u && !lsGet(ME)) lsSet(ME, {name:[u.first_name,u.last_name].filter(Boolean).join(' '), contact:u.username?'@'+u.username:''});
     history.replaceState(null,'',location.pathname); S.route='home';
+    fetch('/api/admin/tg-webapp',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({initData:TW.initData}),credentials:'same-origin'}).then(r=>r.json()).then(j=>{ if(j.ok) refresh(); }).catch(()=>{});
   }""")
 R("setInterval(()=>{ if(!document.hidden && !openModalFn",
   "setInterval(()=>{ const ae=document.activeElement; if(ae && /^(INPUT|TEXTAREA|SELECT)$/.test(ae.tagName)) return; if(S.route==='admin' && !S.isAdmin) return; if(!document.hidden && !openModalFn")
